@@ -1,0 +1,198 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Wyoming Cyber Hub</title><meta name="description" content="Part of Rocky Mountain Geologists."><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wdth,wght@0,75..100,400..700;1,75..100,400..700&family=Martian+Mono:wdth,wght@75..112.5,300..800&display=swap"><link rel="stylesheet" href="site.css"><script src="ticker.js" data-topic="cyber" data-label="Cyber news" data-accent="#7f9db4" defer></script></head><body>
+
+<div class="tlp"><div class="tlp-in"><span class="tlp-mark">TLP:CLEAR</span><span class="tlp-note">Public information. Share freely.</span></div></div>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Wyoming Cyber Hub</a>
+    <nav class="topnav" aria-label="Site">
+      <a href="https://rockymountaingeologist.com/" class="rmg-back">← Rocky Mountain Geologists</a>
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="events.html">Events</a>
+      <a href="organizations.html">Organizations</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <header>
+      <p class="eyebrow">Wyoming &amp; the Rocky Mountains</p>
+      <h1>Wyoming Cyber Hub</h1>
+      <p class="lede">Events, chapters, agencies and training for people who defend Wyoming's networks and industrial control systems, from ISSA Wyoming's monthly meeting to national threat intelligence and ICS/OT summits you can join online.</p>
+      <p class="readout" id="readout" aria-label="Calendar status"></p>
+    </header>
+    <aside class="hero-next" aria-labelledby="next-h">
+      <h2 id="next-h">Coming up</h2>
+      <div class="next" id="next"></div>
+      <a class="hero-all" href="events.html">All events</a>
+    </aside>
+  </div>
+
+  <section class="carousel" aria-roledescription="carousel" aria-label="Cyber and critical-infrastructure landmarks in Wyoming and the region">
+    <div class="stage" id="stage">
+      <button type="button" class="nav-btn back" id="prev" aria-label="Previous photo">‹</button>
+      <button type="button" class="nav-btn fwd" id="nextbtn" aria-label="Next photo">›</button>
+    </div>
+    <div class="car-bar">
+      <div class="car-dots" id="dots" role="group" aria-label="Choose a photo"></div>
+      <button type="button" class="car-play" id="play" aria-pressed="false">Pause</button>
+    </div>
+  </section>
+
+  <section class="doors two-up" aria-label="Sections">
+    <a class="door" href="events.html">
+      <span class="door-k">Calendars</span>
+      <span class="door-t">Events</span>
+      <p class="door-d">Chapter meetings, conferences, CTFs, training and ISAC briefings for the rest of 2026 and for 2027.</p>
+      <span class="door-go">See events →</span>
+    </a>
+    <a class="door" href="organizations.html">
+      <span class="door-k">Directory</span>
+      <span class="door-t">Organizations</span>
+      <p class="door-d">Chapters, state agencies, colleges, ISACs and conferences across Wyoming and the region, plus CISA and the national CTI and ICS/OT groups.</p>
+      <span class="door-go">See organizations →</span>
+    </a>
+    <a class="door" href="calendar-2026.html#online">
+      <span class="door-k">From anywhere</span>
+      <span class="door-t">Watch online</span>
+      <p class="door-d" id="on-d">Free webinars on threat intelligence and OT security, each with a link to register or join.</p>
+      <span class="door-go">See online events →</span>
+    </a>
+    <a class="door" href="calendar-2026.html#ics">
+      <span class="door-k">Control systems</span>
+      <span class="door-t">ICS/OT &amp; energy</span>
+      <p class="door-d" id="ot-d">Security for oil and gas, pipelines, the power grid, mining and water: conferences, CISA's hands-on ICS courses and OT webinars.</p>
+      <span class="door-go">See ICS/OT events →</span>
+    </a>
+  </section>
+
+
+  <section aria-labelledby="cred-h">
+    <h2 id="cred-h">Photo credits</h2>
+    <ol class="credits" id="credits"></ol>
+  </section>
+
+  <footer class="site-foot">
+    <p>Compiled October 28, 2026 from organizers' websites, chapter calendars and event listings. Check the organizer's page before you go; plans change. A sister site to the Wyoming Geology Hub.</p>
+  </footer>
+</main>
+
+<script src="data-2026.js"></script>
+<script src="data-2027.js"></script>
+<script>
+/* Photos: each has a file in images/, a caption on its role in computing or cyber defense, and credit/license. */
+const PHOTOS = [
+  {"file": "images/01-nwsc.jpg", "place": "NCAR-Wyoming Supercomputing Center, Cheyenne", "geo": "Opened in 2012, it houses the National Center for Atmospheric Research's supercomputers and storage systems and anchors Cheyenne's cluster of large data centers.", "alt": "Modern curved building of the NCAR-Wyoming Supercomputing Center under a blue sky", "author": "National Science Foundation", "license": "Public domain", "licenseUrl": "", "source": "https://commons.wikimedia.org/wiki/File:NSF-supported_Research_Facilities_(15326178104).jpg", "tint": ["#4F6E8F", "#1F2B38"]},
+  {"file": "images/02-lccc.jpg", "place": "Laramie County Community College, Cheyenne", "geo": "Wyoming's only NSA-designated National Center of Academic Excellence in Cyber Defense, with its own cyber range. The campus hosts the annual Cyber Cheyenne summit.", "alt": "Laramie County Community College building with the college's logo", "author": "Tony Webster", "license": "CC BY-SA 2.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0", "source": "https://commons.wikimedia.org/wiki/File:Laramie_County_Community_College_-_LCCC_-_Cheyenne_-_Wyoming.jpg", "tint": ["#5B7A99", "#22313F"]},
+  {"file": "images/03-casper-refinery.jpg", "place": "Sinclair refinery, Casper", "geo": "Refineries run on distributed control and safety instrumented systems. The 2017 TRITON malware, which targeted a petrochemical plant's safety controllers, showed attackers will go after them.", "alt": "Refinery towers and tanks lit at sunrise below a hillside of wind turbines", "author": "Tony Webster", "license": "CC BY-SA 2.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0", "source": "https://commons.wikimedia.org/wiki/File:Sinclair_Casper_Refinery_-_Wyoming.jpg", "tint": ["#C98A6B", "#3E2E2B"]},
+  {"file": "images/04-pumpjack.jpg", "place": "Oil pumpjack near Worland, Bighorn Basin", "geo": "Wells and pipelines across Wyoming report to remote SCADA systems. The 2021 Colonial Pipeline ransomware attack showed how a breach on the business network can halt fuel deliveries.", "alt": "A pumpjack in tan badlands under a pale sky", "author": "Acroterion", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "source": "https://commons.wikimedia.org/wiki/File:Oil_pumpjack_near_Worland,_WY1.jpg", "tint": ["#C9A66B", "#5E4A31"]},
+  {"file": "images/05-power-lines.jpg", "place": "345 kV power lines near the Jim Bridger plant, Sweetwater County", "geo": "These lines carry power into the Western grid. NERC's Critical Infrastructure Protection (CIP) standards set mandatory cybersecurity rules for the utilities that run it.", "alt": "Tall steel transmission towers and lines crossing sagebrush under a blue sky", "author": "Tony Webster", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "source": "https://commons.wikimedia.org/wiki/File:PacifiCorp_345kV_Power_Lines_Near_Jim_Bridger_Power_Plant,_Wyoming.jpg", "tint": ["#4F7FA8", "#1D2F40"]},
+  {"file": "images/06-wind-farm.jpg", "place": "Wind farm near Medicine Bow, Carbon County", "geo": "Turbines across a wind farm are monitored and controlled remotely over SCADA networks, which puts every communications link on the attack surface.", "alt": "Rows of white wind turbines on open rangeland under power lines", "author": "Tony Webster", "license": "CC BY 2.0", "licenseUrl": "https://creativecommons.org/licenses/by/2.0", "source": "https://commons.wikimedia.org/wiki/File:Wind_Farm_%E2%80%94_Medicine_Bow,_Wyoming_(7155740062).jpg", "tint": ["#6D8FA8", "#273746"]},
+  {"file": "images/07-flaming-gorge.jpg", "place": "Flaming Gorge Dam, Green River, Utah", "geo": "A Bureau of Reclamation hydropower dam just south of the Wyoming line. Dams are one of CISA's 16 critical infrastructure sectors, and their gates and generators run on industrial control systems.", "alt": "Curved concrete wall of Flaming Gorge Dam between red canyon walls", "author": "Frans-Banja Mulder", "license": "CC BY 3.0", "licenseUrl": "https://creativecommons.org/licenses/by/3.0", "source": "https://commons.wikimedia.org/wiki/File:Flaming_Gorge_Dam_-_panoramio.jpg", "tint": ["#B0704E", "#3B2A22"]},
+  {"file": "images/08-cheyenne-mountain.jpg", "place": "North Portal, Cheyenne Mountain Complex, Colorado Springs", "geo": "Built inside granite and finished in 1966, the complex is an alternate command center for NORAD and U.S. Northern Command, hardened to keep operating through attack.", "alt": "Bus entering the tunnel portal of Cheyenne Mountain in snow", "author": "U.S. Air Force", "license": "Public domain", "licenseUrl": "", "source": "https://commons.wikimedia.org/wiki/File:Cheyenne_Mountain_Complex_entrance.jpg", "tint": ["#6B7280", "#1F2329"]},
+  {"file": "images/09-utah-data-center.jpg", "place": "Utah Data Center, Bluffdale, Utah", "geo": "The National Security Agency's data center for the Intelligence Community's Comprehensive National Cybersecurity Initiative, opened in 2014.", "alt": "Long low data center buildings on a hillside above the Salt Lake Valley", "author": "Swilsonmc", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "source": "https://commons.wikimedia.org/wiki/File:Utah_Data_Center_Panorama_(cropped).jpg", "tint": ["#8A8F99", "#2B2F36"]}
+];
+
+(function carousel() {
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const stage = document.getElementById("stage");
+  const dots = document.getElementById("dots");
+  const play = document.getElementById("play");
+  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let i = 0, timer = null, paused = reduce;
+
+  PHOTOS.forEach((p, n) => {
+    const s = document.createElement("div");
+    s.className = "slide" + (n === 0 ? " on" : "");
+    s.setAttribute("role", "group");
+    s.setAttribute("aria-roledescription", "slide");
+    s.setAttribute("aria-label", (n + 1) + " of " + PHOTOS.length + ": " + p.place);
+    s.style.background = "linear-gradient(160deg," + p.tint[0] + "," + p.tint[1] + ")";
+    const lic = p.licenseUrl ? '<a href="' + esc(p.licenseUrl) + '" target="_blank" rel="noopener">' + esc(p.license) + '</a>' : esc(p.license);
+    const credit = p.file
+      ? '<p class="cap-credit">Photo: <a href="' + esc(p.source) + '" target="_blank" rel="noopener">' + esc(p.author) + '</a> · ' + lic + ' · Wikimedia Commons</p>'
+      : "";
+    s.innerHTML = (p.file ? '<img src="' + esc(p.file) + '" alt="' + esc(p.alt || p.place) + '"' + (n ? ' loading="lazy"' : "") + '>' : "") +
+      '<div class="cap"><p class="cap-n">' + String(n + 1).padStart(2, "0") + ' / ' + String(PHOTOS.length).padStart(2, "0") + '</p><p class="cap-place">' + esc(p.place) + '</p><p class="cap-geo">' + esc(p.geo) + '</p>' + credit + '</div>';
+    stage.insertBefore(s, document.getElementById("prev"));
+    const d = document.createElement("button");
+    d.type = "button"; d.className = "car-dot"; d.textContent = String(n + 1).padStart(2, "0");
+    d.setAttribute("aria-label", "Show photo " + (n + 1) + ": " + p.place);
+    d.setAttribute("aria-current", n === 0 ? "true" : "false");
+    d.addEventListener("click", () => { go(n); restart(); });
+    dots.appendChild(d);
+  });
+  const slides = stage.querySelectorAll(".slide");
+
+  function go(n) {
+    i = (n + slides.length) % slides.length;
+    slides.forEach((s, k) => s.classList.toggle("on", k === i));
+    dots.querySelectorAll(".car-dot").forEach((d, k) => d.setAttribute("aria-current", k === i ? "true" : "false"));
+  }
+  function restart() {
+    clearInterval(timer);
+    if (!paused) timer = setInterval(() => go(i + 1), 7000);
+  }
+  function setPaused(v) {
+    paused = v;
+    play.textContent = paused ? "Play" : "Pause";
+    play.setAttribute("aria-pressed", paused ? "true" : "false");
+    restart();
+  }
+  document.getElementById("prev").addEventListener("click", () => { go(i - 1); restart(); });
+  document.getElementById("nextbtn").addEventListener("click", () => { go(i + 1); restart(); });
+  play.addEventListener("click", () => setPaused(!paused));
+  stage.addEventListener("mouseenter", () => clearInterval(timer));
+  stage.addEventListener("mouseleave", restart);
+  stage.addEventListener("focusin", () => clearInterval(timer));
+  stage.addEventListener("focusout", restart);
+  stage.tabIndex = 0;
+  stage.addEventListener("keydown", e => {
+    if (e.key === "ArrowLeft") { go(i - 1); restart(); }
+    if (e.key === "ArrowRight") { go(i + 1); restart(); }
+  });
+  setPaused(paused);
+
+  const cred = document.getElementById("credits");
+  cred.innerHTML = PHOTOS.filter(p => p.file).map(p => '<li>' + esc(p.place) + ': <a href="' + esc(p.source) + '" target="_blank" rel="noopener">' + esc(p.author) + '</a>, ' +
+    (p.licenseUrl ? '<a href="' + esc(p.licenseUrl) + '" target="_blank" rel="noopener">' + esc(p.license) + '</a>' : esc(p.license)) + ', via Wikimedia Commons</li>').join("");
+})();
+
+(function comingUp() {
+  const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const DOW = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  const pad = n => String(n).padStart(2, "0");
+  const t = new Date();
+  const TODAY = t.getFullYear() + "-" + pad(t.getMonth() + 1) + "-" + pad(t.getDate());
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const all = [];
+  [2026, 2027].forEach(y => (window.CYBER_DATA[y].events || []).forEach((e, idx) => all.push(Object.assign({ y, idx }, e))));
+  all.sort((a, b) => (a.date + (a.start || "99")).localeCompare(b.date + (b.start || "99")));
+  const up = all.filter(e => (e.end || e.date) >= TODAY);
+  const online = up.filter(e => e.format).length;
+  const ot = up.filter(e => e.ot).length;
+  const wy = up.filter(e => e.region === "WY").length;
+  const expected = (window.CYBER_DATA[2027].expected || []).length;
+  document.getElementById("readout").innerHTML =
+    '<span><b>' + up.length + '</b> dated events ahead</span>' +
+    '<span><b>' + wy + '</b> in Wyoming</span>' +
+    '<span><b>' + ot + '</b> ICS/OT &amp; energy</span>' +
+    '<span><b>' + online + '</b> online or hybrid</span>' +
+    '<span><b>' + expected + '</b> awaiting 2027 dates</span>';
+  if (online) document.getElementById("on-d").textContent = online + " online and hybrid events ahead, including free threat intelligence and OT security webinars, each with a link to register or join.";
+  if (ot) document.getElementById("ot-d").textContent = ot + " ICS/OT and energy events ahead, from the API oil and gas cyber conference to CISA's hands-on ICS courses at Idaho National Laboratory and free OT webinars.";
+  /* Prefer events that start today or later, so a multi-day event already under way doesn't fill the row. */
+  const fresh = up.filter(e => e.date >= TODAY);
+  document.getElementById("next").innerHTML = fresh.slice(0, 4).map(e => {
+    const [yy, mm, dd] = e.date.split("-").map(Number);
+    const d = new Date(yy, mm - 1, dd);
+    const when = e.date === TODAY ? '<span class="today-pill">Today</span>' : DOW[d.getDay()] + " " + MON[mm - 1] + " " + dd;
+    return '<a class="next-item" href="calendar-' + e.y + '.html#e' + e.idx + '">' +
+      '<span class="next-when">' + when + (e.format ? " · " + esc(e.format) : "") + (e.ot ? " · ICS/OT" : "") + '</span>' +
+      '<span class="next-title">' + esc(e.title) + '</span>' +
+      '<span class="next-org">' + esc(e.org) + (e.city ? " · " + esc(e.city) : "") + '</span></a>';
+  }).join("") || '<p class="ev-note">See the <a href="events.html">events page</a> for what\'s next.</p>';
+})();
+</script>
+
+</body></html>

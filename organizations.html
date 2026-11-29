@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Organizations · Wyoming Cyber Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wdth,wght@0,75..100,400..700;1,75..100,400..700&family=Martian+Mono:wdth,wght@75..112.5,300..800&display=swap">
+<link rel="stylesheet" href="site.css">
+<script src="ticker.js" data-topic="cyber" data-label="Cyber news" data-accent="#7f9db4" defer></script></head>
+<body>
+<div class="tlp"><div class="tlp-in"><span class="tlp-mark">TLP:CLEAR</span><span class="tlp-note">Public information. Share freely.</span></div></div>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Wyoming Cyber Hub</a>
+    <nav class="topnav" aria-label="Site">
+      <a href="https://rockymountaingeologist.com/" class="rmg-back">← Rocky Mountain Geologists</a>
+      <a href="index.html">Home</a>
+      <a href="events.html">Events</a>
+      <a href="organizations.html" aria-current="page">Organizations</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <header>
+    <p class="eyebrow">Wyoming &amp; Rocky Mountain region</p>
+    <h1>Organizations</h1>
+    <p class="lede">Chapters, agencies, colleges, ISACs and conference organizers behind the events calendar, each with a link to its website. Wyoming groups first, then the region and the national threat intelligence and ICS/OT groups.</p>
+  </header>
+
+  <section class="filters" aria-label="Find an organization">
+    <div class="filter-row">
+      <span class="filter-label">Search</span>
+      <input class="search" id="q" type="search" placeholder="Name, town, topic…" aria-label="Search organizations">
+    </div>
+    <div class="result-line"><span id="count"></span></div>
+  </section>
+
+  <div id="groups" style="display:grid;gap:36px"></div>
+
+  <footer class="site-foot">
+    <p>Links checked October 28, 2026. To report a cyber incident in Wyoming, contact the Wyoming Office of Homeland Security duty officer (CARE Team), CISA at 888-282-0870, or the FBI Denver field office, which covers Wyoming.</p>
+  </footer>
+</main>
+
+<script>
+(function () {
+const GROUPS = [
+  { name: "Wyoming: chapters, groups & conferences", orgs: [
+    { n:"CyberWyoming Alliance", u:"https://cyberwyoming.org/", c:"Laramie", d:"Nonprofit that trains small and micro businesses through coaching and webinars, runs an IT apprenticeship and student programs, and is Wyoming's CyberUSA affiliate." },
+    { n:"ISSA Wyoming Chapter", u:"https://wyocan.org/wyoming-issa/", c:"Statewide", d:"Wyoming's chapter of the Information Systems Security Association. Meets online the 2nd Wednesday of each month at 1:30 PM and co-organizes Cyber Cheyenne." },
+    { n:"WyoCAN (Wyoming Cybersecurity Action Network)", u:"https://wyocan.org/", c:"Statewide", d:"Committee of Wyoming banks, agencies, utilities and nonprofits that publishes a state cyber strategy and a healthcare cybersecurity initiative." },
+    { n:"Wyoming State Library: Cyber-in-a-Box", u:"https://library.wyo.gov/cyber-in-a-box-school-video-challenge/", c:"Cheyenne", d:"Free library cyber-awareness kits and the statewide School Video Challenge, run with the CyberWyoming Alliance." },
+    { n:"Cyber Cheyenne", u:"https://www.cybercheyenne.com/", c:"Cheyenne", d:"Annual one-day cybersecurity summit at Laramie County Community College, organized by the Wyoming and Northern Colorado ISSA chapters." },
+    { n:"Rocky Mountain Cybersecurity Symposium (RMCS)", u:"https://rmcscon.com/", c:"Casper", d:"Annual June symposium with workshops, hands-on challenges and an awareness track." },
+    { n:"InfraGard Denver Members Alliance", u:"https://www.denverinfragard.org/", c:"Denver", d:"FBI and private-sector critical infrastructure partnership covering Colorado and Wyoming, with special interest groups and quarterly training." },
+    { n:"Salt Lake City InfraGard Members Alliance", u:"https://www.slcinfragard.org/", c:"Salt Lake City", d:"FBI and private-sector partnership chapter covering Utah and Wyoming." },
+    { n:"IMPACT 307", u:"https://www.uwyo.edu/impact307", c:"Laramie", d:"University of Wyoming startup incubator network in Laramie, Casper and Sheridan, formerly the Wyoming Technology Business Center." }
+  ]},
+  { name: "Wyoming: government, guard & education", orgs: [
+    { n:"Wyoming Office of Homeland Security: CARE Team", u:"https://hls.wyo.gov/programs/care-team", c:"Cheyenne", d:"Cyber Assistance Response Effort team, created by executive order in 2023, that responds to cyber incidents at state, local and critical infrastructure organizations." },
+    { n:"Wyoming Enterprise Technology Services: Cybersecurity", u:"https://ets.wyo.gov/cybersecurity", c:"Cheyenne", d:"State IT agency whose chief information security officer runs statewide security policy, incident reporting and awareness campaigns." },
+    { n:"Wyoming Military Department (National Guard)", u:"https://wyomilitary.wyo.gov/", c:"Cheyenne", d:"Wyoming National Guard; its defensive cyber team trains in Cyber Shield exercises and sits on the CARE Team." },
+    { n:"Wyoming Secretary of State: Elections Division", u:"https://sos.wyo.gov/Elections/Default.aspx", c:"Cheyenne", d:"Runs statewide election administration with the county clerks, including election-integrity information." },
+    { n:"Wyoming DCI: Computer Crime Team", u:"https://wyomingdci.wyo.gov/operations/computer-crime-icac", c:"Cheyenne", d:"Division of Criminal Investigation agents and forensic examiners in Cheyenne, Casper and Rock Springs; also a CARE Team member." },
+    { n:"Wyoming Information Analysis Team (WIAT)", u:"https://wyomingdci.wyo.gov/operations/wyoming-information-analysis-team", c:"Cheyenne", d:"DCI's criminal intelligence unit, serving as the state's fusion center; takes suspicious-activity tips." },
+    { n:"CISA Region 8", u:"https://www.cisa.gov/region-8", c:"Lakewood, CO", d:"CISA's regional office serving Wyoming, Colorado, Montana, Utah and the Dakotas with cybersecurity advisors, assessments and election-security help." },
+    { n:"FBI Denver Field Office", u:"https://www.fbi.gov/contact-us/field-offices/denver/about", c:"Denver", d:"Covers Wyoming through resident agencies in Casper, Cheyenne, Lander and Rock Springs; the place to report cyber intrusions." },
+    { n:"University of Wyoming: Cybersecurity Certificate", u:"https://www.uwyo.edu/uw/degree-programs/cybersecurity-certificate.html", c:"Laramie", d:"Undergraduate cybersecurity certificate in Electrical Engineering and Computer Science, with student groups including a WiCyS chapter." },
+    { n:"Laramie County Community College: Cybersecurity Center", u:"https://lccc.wy.edu/pathways/InformationTechnology/cybersecurityCenter.aspx", c:"Cheyenne", d:"Wyoming's only NSA-designated National Center of Academic Excellence in Cyber Defense; Cybersecurity A.A.S. with a cyber range." },
+    { n:"Casper College: Cybersecurity", u:"https://www.caspercollege.edu/cyber-security", c:"Casper", d:"Cybersecurity A.A.S. and certificate, online or hybrid, aimed partly at critical infrastructure jobs such as refineries, power plants and pipelines." },
+    { n:"Sheridan College: Cyber Security", u:"https://www.sheridan.edu/academics/cyber-security/", c:"Sheridan", d:"Cyber Security A.A.S. and certificate on campus, in the evening and online." },
+    { n:"Western Wyoming Community College: Cybersecurity", u:"https://www.westernwyoming.edu/academics/major-programs/business-technology/cybersecurity/index.php", c:"Rock Springs", d:"Cybersecurity A.A.S. and certificate aligned to CompTIA Security+, Network+, CySA+ and PenTest+." },
+    { n:"Wyoming SBDC Network: Cybersecurity Program", u:"https://www.wyomingsbdc.org/cybersecurity-program", c:"Statewide", d:"Small business advising on cyber readiness, with training and downloadable security guides." },
+    { n:"NCAR-Wyoming Supercomputing Center", u:"https://www.cisl.ucar.edu/ncar-wyoming-supercomputing-center", c:"Cheyenne", d:"NSF NCAR supercomputing center, opened in 2012, at the heart of Cheyenne's data-center cluster." }
+  ]},
+  { name: "Wyoming: energy & industry", orgs: [
+    { n:"Wyoming Energy Authority", u:"https://wyoenergy.org/", c:"Cheyenne", d:"State agency advancing energy projects and policy; absorbed the Wyoming Infrastructure Authority." },
+    { n:"Petroleum Association of Wyoming", u:"https://www.pawyo.org/", c:"Casper", d:"Trade association for Wyoming oil and gas; its members run the field and pipeline control systems this site covers." },
+    { n:"Wyoming Mining Association", u:"https://www.wyomingmining.org/", c:"Cheyenne", d:"Trade association for coal, trona, uranium and other mining operators, a natural audience for OT security and the Mining & Metals ISAC." },
+    { n:"Wyoming Public Service Commission", u:"https://psc.wyo.gov/", c:"Cheyenne", d:"Regulates Wyoming's electric, gas, water and telecom utilities and pipelines." },
+    { n:"Wyoming Association of Rural Water Systems", u:"https://www.warws.com/", c:"Glenrock", d:"Training and support for rural water and wastewater systems, including cyber alerts; a WyoCAN member." },
+    { n:"Manufacturing Works", u:"https://www.manufacturing-works.com/", c:"Laramie", d:"Assistance center for Wyoming manufacturers that lists cybersecurity among its services." },
+    { n:"Wyoming Hospital Association", u:"https://www.wyohospitals.com/", c:"Cheyenne", d:"Member association for Wyoming hospitals, the focus of WyoCAN's healthcare cybersecurity initiative." },
+    { n:"Cheyenne LEADS: Data Centers", u:"https://cheyenneleads.org/why-cheyenne/data-centers/", c:"Cheyenne", d:"Economic development group whose data-center page lists local operators including Microsoft, Meta, Lunavi, Related Digital and EchoStar." }
+  ]},
+  { name: "Colorado: chapters & meetups", orgs: [
+    { n:"Denver ISSA", u:"https://www.denverissa.org/", c:"Denver", d:"Monthly lunch and dinner meetings on the 2nd Wednesday, special interest groups and a share of RMISC." },
+    { n:"ISSA Colorado Springs (ISSA-COS)", u:"https://www.issa-cos.org/", c:"Colorado Springs", d:"Monthly evening meetings, mentoring mixers and socials; hosts the Peak Cyber Symposium." },
+    { n:"Northern Colorado ISSA", u:"https://nocoissa.org/", c:"Northern Colorado", d:"Meets monthly, usually the 2nd Thursday, 6:00–7:30 PM; co-hosts Cyber Cheyenne." },
+    { n:"ISACA Denver Chapter", u:"https://engage.isaca.org/denverchapter/home", c:"Denver", d:"Audit, risk, governance and security chapter with meetings and CISM exam prep; marks its 50th year in 2026." },
+    { n:"OWASP Denver", u:"https://owasp.org/www-chapter-denver/", c:"Denver", d:"Application security chapter with talks and CTF nights scheduled through Meetup." },
+    { n:"OWASP Boulder", u:"https://owasp.org/www-chapter-boulder/", c:"Boulder", d:"Application security chapter meeting at Rule4 in Boulder." },
+    { n:"Cloud Security Alliance: Colorado Chapter", u:"https://cloudsecurityalliance.org/chapters/colorado-chapter", c:"Denver", d:"Volunteer-run chapter on cloud security and AI governance, with a monthly meetup on the 3rd Tuesday." },
+    { n:"DC303", u:"https://www.dc303.org/", c:"Denver", d:"Denver DEF CON group with monthly talks at the denhac hackerspace." },
+    { n:"DC720", u:"https://dc720.org", c:"Longmont", d:"Boulder County DEF CON group meeting the 1st Friday." },
+    { n:"DC970", u:"https://dc970.org", c:"Fort Collins", d:"Northern Colorado DEF CON group." },
+    { n:"denhac", u:"https://denhac.org", c:"Denver", d:"Volunteer-run hackerspace that hosts DC303 and a lockpicking group." },
+    { n:"Cybersecurity First Friday", u:"https://www.cybersecurityfirstfriday.com", c:"Colorado Springs", d:"Free monthly networking for IT and security people at UCCS." }
+  ]},
+  { name: "Colorado: agencies, schools & conferences", orgs: [
+    { n:"National Cybersecurity Center", u:"https://cyber-center.org/", c:"Colorado Springs", d:"Nonprofit founded in 2016 with UCCS; runs training and state and local government programs and operates the Space ISAC." },
+    { n:"Space ISAC", u:"https://www.spaceisac.org/", c:"Colorado Springs", d:"Threat-sharing center for the space industry, with a watch center." },
+    { n:"Colorado OIT: Information Security Office", u:"https://oit.colorado.gov/protect-yourself-online", c:"Denver", d:"Colorado's state IT office; takes security reports and publishes cyber-safety guidance." },
+    { n:"UCCS Cybersecurity", u:"https://cybersecurity.uccs.edu/", c:"Colorado Springs", d:"NSA-designated center of excellence in cyber defense with 20+ programs; its Kevin W. O'Neil Cybersecurity Center hosts many regional events." },
+    { n:"Regis University: RMCCDC", u:"https://regis.edu/academics/colleges-and-schools/anderson/rmccdc", c:"Denver", d:"Hosts the Rocky Mountain round of the Collegiate Cyber Defense Competition each March." },
+    { n:"AFCEA Rocky Mountain Chapter", u:"https://rmcs27.myexpoonline.com/home", c:"Colorado Springs", d:"Co-hosts the annual Rocky Mountain Cyberspace Symposium at The Broadmoor." },
+    { n:"Peak Cyber Symposium", u:"https://www.peakcyberco.com", c:"Colorado Springs", d:"Annual defense-focused symposium hosted by ISSA Colorado Springs." },
+    { n:"RMISC", u:"https://www.rmisc.org/", c:"Denver", d:"Rocky Mountain Information Security Conference, run each spring by the Denver ISSA and ISACA chapters." },
+    { n:"BSides Denver", u:"https://www.bsidesden.org/", c:"Denver", d:"Community security conference each September." },
+    { n:"BSides Boulder", u:"https://bsidesboulder.org", c:"Boulder", d:"Community security conference each June on the CU Boulder campus." },
+    { n:"BSides Colorado Springs", u:"https://www.bsidescos.org/", c:"Colorado Springs", d:"Community security conference, last held at UCCS in 2025." },
+    { n:"Space Foundation", u:"https://www.spacesymposium.org/", c:"Colorado Springs", d:"Nonprofit that runs the annual Space Symposium." }
+  ]},
+  { name: "Utah & Idaho", orgs: [
+    { n:"UtahSAINT / SAINTCON", u:"https://www.saintcon.org/", c:"Provo", d:"Volunteer nonprofit behind SAINTCON, Utah's big fall security conference." },
+    { n:"WECC (Western Electricity Coordinating Council)", u:"https://www.wecc.org/", c:"Salt Lake City", d:"NERC regional entity for the Western Interconnection, including Wyoming; enforces CIP standards and runs grid security conferences and workshops." },
+    { n:"DC801", u:"https://www.dc801.org", c:"Salt Lake City", d:"Salt Lake City DEF CON group meeting the 3rd Thursday at 801 Labs." },
+    { n:"801 Labs", u:"https://801labs.org", c:"Salt Lake City", d:"Nonprofit hackerspace with free security workshops and a monthly Hack The Box night." },
+    { n:"OWASP Salt Lake City", u:"https://owasp.org/www-chapter-salt-lake-city/", c:"Salt Lake City", d:"Application security chapter alternating virtual and in-person meetings." },
+    { n:"ISACA Utah Chapter", u:"https://engage.isaca.org/utahchapter/home", c:"Salt Lake City", d:"Audit, governance and security chapter." },
+    { n:"BSidesSLC", u:"https://bsidesslc.org/", c:"Sandy", d:"Community security conference each May." },
+    { n:"BSides Red Rocks", u:"https://www.bsidesredrocks.org/", c:"St. George", d:"Community security conference at Utah Tech University." },
+    { n:"Après-Cyber Slopes Summit", u:"https://www.aprescyber.com/", c:"Park City", d:"AI-focused security summit with workshops, briefings and a CTF." },
+    { n:"Utah Valley University: Center for Cybersecurity", u:"https://www.uvu.edu/cybersecurity/", c:"Orem", d:"Hosts invitational cyber defense competitions." },
+    { n:"Idaho National Laboratory: ICS Cybersecurity Training", u:"https://inl.gov/national-security/ics-cybersecurity-training/", c:"Idaho Falls", d:"Delivers CISA's free ICS courses, including the in-person 301 red team/blue team exercise and 311 Detect the Attacker." },
+    { n:"Idaho National Laboratory: National & Homeland Security", u:"https://inl.gov/national-security/", c:"Idaho Falls", d:"DOE lab researching ICS, grid and pipeline security; home of Consequence-driven Cyber-informed Engineering." },
+    { n:"Boise ISSA", u:"https://boiseissa.org", c:"Boise", d:"Monthly lunch meetings September to June and an annual conference." },
+    { n:"Boise State: Institute for Pervasive Cybersecurity", u:"https://www.boisestate.edu/cybersecurity/", c:"Boise", d:"NSA-designated center in cyber defense and research, offering free K-12 risk assessments." },
+    { n:"BSides Idaho Falls", u:"https://www.bsidesidahofalls.org", c:"Idaho Falls", d:"Volunteer security conference, moved to April 2027." }
+  ]},
+  { name: "Montana, the Dakotas & Nebraska", orgs: [
+    { n:"CyberMontana", u:"https://cybermontana.org/", c:"Missoula", d:"State-funded cyber initiative at the University of Montana's Missoula College, with training and public clinics." },
+    { n:"LMG Security", u:"https://www.lmgsecurity.com/", c:"Missoula", d:"Security firm that started the Big Sky Cyber Summit in 2026." },
+    { n:"Dakota State University", u:"https://dsu.edu/", c:"Madison, SD", d:"Beacom College of Computer and Cyber Sciences, with cyber operations and defense degrees up to the PhD." },
+    { n:"DakotaCon", u:"https://dakotacon.org/", c:"Madison, SD", d:"Dakota State's spring hacker conference." },
+    { n:"Black Hills Information Security", u:"https://www.blackhillsinfosec.com/", c:"South Dakota", d:"Penetration testing and SOC firm known for free webcasts, tools and community events." },
+    { n:"Antisyphon Training", u:"https://www.antisyphontraining.com/", c:"South Dakota", d:"Pay-what-you-can security courses, free weekly Anti-Casts and free summits." },
+    { n:"Wild West Hackin' Fest", u:"https://wildwesthackinfest.com/", c:"Deadwood, SD / Denver", d:"Hands-on security conference held each fall in Deadwood and each winter in Denver." },
+    { n:"NEbraskaCERT", u:"https://www.nebraskacert.org/", c:"Omaha", d:"Omaha security community that hosts Cyber Security Forum meetings." },
+    { n:"ISACA Omaha Chapter", u:"https://engage.isaca.org/omahachapter/events/calendar", c:"Omaha", d:"Monthly membership lunches with a Zoom option." },
+    { n:"Kernelcon", u:"https://www.kernelcon.org", c:"Omaha", d:"Omaha hacker and security conference each spring." }
+  ]},
+  { name: "National: threat intelligence & ICS/OT", orgs: [
+    { n:"CISA", u:"https://www.cisa.gov/", c:"National", d:"Federal lead for civilian cyber defense; free services, advisories and 24/7 incident reporting at 888-282-0870." },
+    { n:"CISA: Industrial Control Systems", u:"https://www.cisa.gov/topics/industrial-control-systems", c:"National", d:"ICS advisories, free virtual and in-person ICS training, assessments and tools such as CSET and Malcolm." },
+    { n:"DOE CESER", u:"https://www.energy.gov/ceser/office-cybersecurity-energy-security-and-emergency-response", c:"National", d:"DOE's energy security office; runs C2M2, Cyber-Informed Engineering and the Energy Threat Analysis Center." },
+    { n:"E-ISAC", u:"https://www.eisac.com/s/", c:"National", d:"Electricity Information Sharing and Analysis Center run by NERC; hosts GridSecCon." },
+    { n:"NERC: CIP Standards", u:"https://www.nerc.com/standards/reliability-standards/cip", c:"National", d:"Mandatory Critical Infrastructure Protection standards for the bulk electric system." },
+    { n:"ONE-ISAC (formerly ONG-ISAC)", u:"https://www.oneisac.org/", c:"National", d:"Threat-sharing center for oil and natural gas companies, now open to solar, wind, hydrogen and other energy firms." },
+    { n:"DNG-ISAC", u:"https://www.dngisac.com/", c:"National", d:"Downstream Natural Gas ISAC for gas transmission and distribution companies." },
+    { n:"MM-ISAC (Mining and Metals ISAC)", u:"https://www.mmisac.org/", c:"International", d:"Cyber threat-sharing center for mining and metals companies." },
+    { n:"WaterISAC", u:"https://www.waterisac.org/", c:"National", d:"Threat alerts, briefings and resources for water and wastewater utilities." },
+    { n:"MS-ISAC (incl. EI-ISAC)", u:"https://www.cisecurity.org/ms-isac", c:"National", d:"ISAC for state, local, tribal and territorial governments and election offices, run by the Center for Internet Security." },
+    { n:"NRECA: Cybersecurity", u:"https://www.cooperative.com/topics/cybersecurity/Pages/default.aspx", c:"National", d:"Electric cooperative association program with a threat analysis center, relevant to Wyoming's rural electric co-ops." },
+    { n:"InfraGard National Members Alliance", u:"https://www.infragardnational.org/", c:"National", d:"National body for the 77 local InfraGard chapters." },
+    { n:"FIRST", u:"https://www.first.org/", c:"International", d:"Global forum of incident response teams; maintains CVSS, TLP and EPSS and runs a CTI conference." },
+    { n:"MITRE ATT&CK for ICS", u:"https://attack.mitre.org/matrices/ics/", c:"National", d:"Free knowledge base of adversary tactics and techniques against industrial control systems." },
+    { n:"ISA Global Cybersecurity Alliance", u:"https://isagca.org/", c:"International", d:"Promotes the ISA/IEC 62443 standards, ISASecure certification and the ICS4ICS incident command program." },
+    { n:"SANS ICS", u:"https://www.sans.org/industrial-control-systems-security/", c:"National", d:"ICS security training (ICS410 for GICSP, ICS515 for GRID), webinars and the annual ICS Security Summit." },
+    { n:"Dragos OT-CERT", u:"https://www.dragos.com/ot-cert/", c:"National", d:"Free OT security resources and workshops for industrial asset owners, especially smaller operators." },
+    { n:"ICS Village", u:"https://www.icsvillage.com/", c:"National", d:"Nonprofit running hands-on ICS demos at DEF CON and the Critical Effect conference." }
+  ]},
+  { name: "National: conferences, training & webinar hosts", orgs: [
+    { n:"SANS Institute", u:"https://www.sans.org/", c:"National", d:"Security training company behind the CTI, ICS, OSINT and DFIR summits, free webcasts and the Holiday Hack Challenge." },
+    { n:"American Petroleum Institute: Cybersecurity Conference", u:"https://events.api.org/", c:"National", d:"Hosts the annual cybersecurity conference for the oil and natural gas industry." },
+    { n:"S4 Events", u:"https://s4xevents.com/", c:"National", d:"Producer of S4, a leading annual ICS/OT security conference." },
+    { n:"ISA (International Society of Automation)", u:"https://www.isa.org/", c:"National", d:"Standards body behind ISA/IEC 62443; hosts OT security webinars." },
+    { n:"SecurityWeek", u:"https://www.securitysummits.com/", c:"National", d:"Runs the ICS Cyber Security Conference and virtual summits." },
+    { n:"Waterfall Security", u:"https://waterfall-security.com/", c:"National", d:"OT security vendor whose free webinars cover industrial attacks and an annual threat report." },
+    { n:"Claroty", u:"https://claroty.com/", c:"National", d:"Cyber-physical systems security vendor that runs OT webinars." },
+    { n:"Insane Cyber", u:"https://insanecyber.com/", c:"National", d:"OT security company hosting free OT Office Hours webinars." },
+    { n:"Recorded Future", u:"https://www.recordedfuture.com/", c:"National", d:"Threat intelligence company that hosts CTI webinars." },
+    { n:"Black Hat", u:"https://www.blackhat.com/", c:"National", d:"Research briefings and training conferences, plus monthly webcasts." },
+    { n:"DEF CON", u:"https://forum.defcon.org/calendar", c:"National", d:"Large annual hacker conference in Las Vegas, home of the ICS Village." },
+    { n:"RSAC", u:"https://www.rsaconference.com/", c:"National", d:"Producer of the RSAC Conference in San Francisco." },
+    { n:"FutureCon Events", u:"https://futureconevents.com/", c:"National", d:"One-day regional security conferences, including Denver, Salt Lake City and Omaha." }
+  ]},
+  { name: "National: professional societies & competitions", orgs: [
+    { n:"ISSA International", u:"https://www.issa.org/", c:"National", d:"Professional association for security practitioners, with local chapters and regular web conferences." },
+    { n:"ISACA", u:"https://www.isaca.org/", c:"International", d:"IT audit, governance, risk and security association that issues the CISA and CISM credentials." },
+    { n:"ISC2", u:"https://www.isc2.org/", c:"International", d:"Certification body behind the CISSP, with local chapters and the annual Security Congress." },
+    { n:"OWASP Foundation", u:"https://owasp.org/", c:"International", d:"Software security nonprofit behind the OWASP Top 10, with 250+ local chapters." },
+    { n:"Cloud Security Alliance", u:"https://cloudsecurityalliance.org/", c:"International", d:"Cloud, AI and Zero Trust security nonprofit behind the CCSK credential." },
+    { n:"WiCyS (Women in CyberSecurity)", u:"https://www.wicys.org/", c:"National", d:"Recruits, retains and advances women in cybersecurity; 2027 conference in Aurora, Colorado." },
+    { n:"CompTIA", u:"https://www.comptia.org/", c:"National", d:"IT certification provider behind Security+ and Network+." },
+    { n:"NICE (NIST)", u:"https://www.nist.gov/itl/applied-cybersecurity/nice", c:"National", d:"Maintains the NICE Workforce Framework; free webinars and an annual conference." },
+    { n:"CyberUSA", u:"https://www.cyberusa.us/", c:"National", d:"Network of state cyber groups, including CyberWyoming and CyberMontana." },
+    { n:"National Cyber League", u:"https://nationalcyberleague.org/", c:"National", d:"Virtual cyber competition for high school and college students, with fall and spring seasons." },
+    { n:"AFA CyberPatriot", u:"https://www.uscyberpatriot.org/", c:"National", d:"National youth cyber defense competition run by the Air & Space Forces Association." },
+    { n:"US Cyber Games", u:"https://www.uscybergames.com/", c:"National", d:"Runs the US Cyber Open CTF and selects the US Cyber Team." }
+  ]}
+];
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const host = u => u.replace(/^https?:\/\/(www\.)?/, "").split("/")[0];
+const total = GROUPS.reduce((n, g) => n + g.orgs.length, 0);
+
+function render(q) {
+  let shown = 0;
+  const html = GROUPS.map(g => {
+    const orgs = g.orgs.filter(o => !q || q.split(/\s+/).every(w => (o.n + " " + o.c + " " + o.d + " " + g.name).toLowerCase().includes(w)));
+    shown += orgs.length;
+    if (!orgs.length) return "";
+    return '<section class="org-group"><h2>' + esc(g.name) + ' <span class="n">' + orgs.length + '</span></h2>' +
+      orgs.map(o =>
+        '<div class="org"><p class="org-name"><a href="' + esc(o.u) + '" target="_blank" rel="noopener">' + esc(o.n) + ' ↗</a></p>' +
+        '<span class="org-city">' + esc(o.c) + '</span>' +
+        '<p class="org-desc">' + esc(o.d) + '</p>' +
+        '<span class="org-link ev-where">' + esc(host(o.u)) + '</span></div>'
+      ).join("") + '</section>';
+  }).join("");
+  document.getElementById("groups").innerHTML = html || '<p class="empty">No organizations match that search.</p>';
+  document.getElementById("count").textContent = q ? "Showing " + shown + " of " + total + " organizations" : total + " organizations";
+}
+document.getElementById("q").addEventListener("input", e => render(e.target.value.trim().toLowerCase()));
+render("");
+})();
+</script>
+</body>
+</html>
